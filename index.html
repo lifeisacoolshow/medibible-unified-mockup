@@ -491,6 +491,8 @@ section.s.air{padding-top:96px}
 .air .pa header h3{font:var(--font-h3);letter-spacing:var(--tracking-h3)}
 .air .pa li p{font:var(--font-body-regular)}
 .air .pa li h4{margin-bottom:var(--space-8);font:var(--font-h4);font-weight:700;letter-spacing:var(--tracking-h4)}
+.hero+section.s{scroll-margin-top:88px}
+@media (max-width:860px){.hero+section.s{scroll-margin-top:56px}}
 .mm{display:none}
 /* 온보딩 사진 화면: 한 화면에 한 장씩 */
 #v-onb main>.wrap{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 88px)}
@@ -813,6 +815,7 @@ section.s.air{padding-top:96px}
 
 <!-- ============ 2. 통합 홈 ============ -->
 <main id="v-home" hidden>
+ <button class="cue" id="cueH" type="button"><span>아래로 더 보기</span><i data-ic="Arrow Back" class="i16"></i></button>
  <div class="hero"><div class="wrap">
   <h1><em>세미나 예약</em>부터 <em>지식 검색</em>까지 한곳에서</h1><p>세미나, 문서, 영상, 커리큘럼을 한 번에 찾습니다.</p>
   <div class="duo"><article class="card next"><header><b class="b">다가오는 세미나</b><a class="sm" href="#/seminars">전체 일정</a></header><span class="dday">D-5 2026.12.29 (화)</span><h2 class="h3">연말특집: 부작용 케이스 컨퍼런스(CCC) 총정리</h2><p class="sub">올해 다룬 6회차 부작용 케이스를 다시 살펴보고 임상에서의 대응 포인트를 정리합니다.</p><p class="sm">김지호 원장</p><div class="bdgs"><span class="bdg on">현장 참관</span><span class="bdg ol">온라인 참관</span></div><a class="btn main full" href="#/seminar/1229">예약하기</a><a class="then" href="#/seminar/0116"><span class="sm">2027.01.16 (토)</span><b>이마 필러 디자인 라인 핸즈온</b></a></article>
@@ -1011,6 +1014,23 @@ $('.strip ul').innerHTML=[0,1,2].map(r=>TILE.map(([p,v,o,a])=>`<li${v?' class="v
 $('.strip').classList.toggle('stop',CALM);
 const cueSet=()=>cue.classList.toggle('off',stops.at(-1).getBoundingClientRect().top<innerHeight*.6);
 cue.onclick=()=>stops.find(p=>p.getBoundingClientRect().top>innerHeight*.3)?.scrollIntoView({behavior:CALM?'instant':'smooth'});
+/* home cue: jump to the seminar section, hide once scrolling starts */
+const cueH=$('#cueH'),cueHSet=()=>cueH.classList.toggle('off',scrollY>120);
+/* CUE_MS = time to reach the section; wheel, touch or a key hands control back */
+const CUE_MS=1600;
+cueH.onclick=()=>{
+ const el=$('.hero+.s'),from=scrollY,to=el.getBoundingClientRect().top+from-parseFloat(getComputedStyle(el).scrollMarginTop);
+ if(CALM)return scrollTo({top:to,behavior:'instant'});
+ let t0,stop=false;const ac=new AbortController(),end=()=>{stop=true;ac.abort()};
+ ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,end,{passive:true,signal:ac.signal}));
+ addEventListener('hashchange',end,{signal:ac.signal});
+ requestAnimationFrame(function step(t){
+  if(stop)return;t0??=t;const p=Math.min(1,(t-t0)/CUE_MS);
+  scrollTo({top:from+(to-from)*(1-Math.cos(Math.PI*p))/2,behavior:'instant'});
+  p<1?requestAnimationFrame(step):end();
+ });
+};
+addEventListener('scroll',cueHSet,{passive:true});
 addEventListener('scroll',cueSet,{passive:true});addEventListener('resize',cueSet);
 
 /* 화면 전환 */
