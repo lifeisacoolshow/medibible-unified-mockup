@@ -321,7 +321,7 @@ mark{background:none;color:var(--color-text-brand);font-weight:700}
 .then b{flex:1;font:var(--font-body-small)}
 .then:hover b{color:var(--color-text-brand)}
 .then .sm{white-space:nowrap}
-.hero h1{font:var(--font-h1);letter-spacing:var(--tracking-h1)}
+.hero h1{margin-bottom:var(--space-32);font:var(--font-h1);letter-spacing:var(--tracking-h1);word-break:keep-all;text-wrap:balance}
 .hero h1 em{font-style:normal;color:color-mix(in srgb,var(--color-bg-brand) 45%,#000)}
 .hero h1+p{margin:var(--space-12) 0 var(--space-32);font:var(--font-h4);letter-spacing:var(--tracking-h4);color:var(--color-text-secondary)}
 .kw{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-16);margin-top:var(--space-16)}
@@ -661,7 +661,7 @@ section.s.air{padding-top:96px}
 .lgn .card{padding:var(--space-32)}
 .lgn .btn{margin-top:var(--space-24)}
 .pg .sl.wide{margin-top:var(--space-24)}
-.nv [aria-current=page]{color:var(--color-text-brand);font-weight:700}
+.nv [aria-current=page],.nv [aria-current=page] b{color:var(--color-text-brand);font-weight:700}/* 하위 탭: 헤더 드롭다운 항목에서 만든다 (MDS에 없는 새 컴포넌트) */.stb{border-bottom:1px solid var(--color-border-default);background:var(--color-bg-default)}.stb nav{display:flex;gap:var(--space-32)}.stb a{display:flex;align-items:center;height:56px;margin-bottom:-1px;border-bottom:2px solid transparent;font:var(--font-body);color:var(--color-text-secondary)}.stb a:hover{color:var(--color-text-brand)}.stb [aria-current=page]{border-color:var(--color-border-focus);font:var(--font-body-bold);color:var(--color-text-brand)}.lh h1{font:var(--font-h2);letter-spacing:var(--tracking-h2)}.lh p{margin-top:var(--space-8);color:var(--color-text-secondary)}
 .btn:disabled{background:var(--color-bg-disabled);border-color:var(--color-bg-disabled);color:var(--color-text-secondary);cursor:default}
 @media (max-width:1100px){.dl{grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-24)}.cr{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
@@ -677,7 +677,7 @@ section.s.air{padding-top:96px}
 #v-page:not([hidden])+footer{margin-top:0}
 #v-page>.pg{padding-bottom:var(--space-120)}
 [data-b]:is([data-b=Curriculum],[data-b=ReplayList]){padding-bottom:var(--space-120)!important}
-[data-b=ReplayList] li p{text-align:left!important}
+[data-b=ReplayList] li p{text-align:left!important}:is([data-b=ReplayList],[data-b=Curriculum]){padding-top:var(--space-40)!important}[data-b=ReplayList]>[role=search]{margin-top:var(--space-32)!important}[data-b=Curriculum]>section{margin-top:var(--space-32)!important}
 [data-b]{min-height:60vh;color:var(--color-text-primary)}
 [data-b] a:hover{color:var(--color-text-brand)}
 [data-b] input::placeholder,[data-b] textarea::placeholder{color:var(--color-text-tertiary);opacity:1}
@@ -737,7 +737,7 @@ section.s.air{padding-top:96px}
  [data-b=SeminarUpcoming]>*{grid-column:1!important;min-width:0}
  [data-b=ReplayList] .calc{grid-column:1;grid-row:auto}
  [data-b=ReplayList] li:not(.calc),[data-b=Curriculum] li{height:auto!important}
- [data-b=ReplayList]>[role=search]{margin-top:0!important}
+ [data-b=ReplayList]>[role=search]{margin-top:var(--space-24)!important}
  [data-b=ReplayList]>[role=group]{margin-top:var(--space-24)!important}
  [data-b=ReplayList]>ul{margin-top:var(--space-32)!important}
  [data-b] [role=group][aria-label]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--space-24))}
@@ -773,7 +773,7 @@ section.s.air{padding-top:96px}
    <div class="doors">
     <a class="door md" href="#/home"><span class="s1"></span><span class="s2"></span><span class="s3"></span><svg class="sign" data-sign></svg>
      <div class="tx"><h2 class="h2">메디바이블</h2><p>의료 지식을 찾고, 세미나를 예약하고,<br>놓친 강의를 다시 보는 일을<br>한곳에서 이어 갑니다.</p></div>
-     <ul class="in"><li><b>의료 지식</b><span>시술 가이드, 기기/약제, 개념 문서, 논문</span></li><li><b>세미나</b><span>현장 참관, 온라인 참관, 핸즈온, 데모</span></li><li><b>영상</b><span>세미나 다시보기, 시술 영상</span></li><li><b>커리큘럼</b><span>수준별 강의</span></li></ul>
+     <ul class="in"><li><b>의료 지식</b><span>시술 가이드, 기기/약제, 개념 문서, 논문</span></li><li><b>세미나 예약</b><span>현장 참관, 온라인 참관, 핸즈온, 데모</span></li><li><b>다시보기</b><span>지난 세미나, 시술 영상</span></li><li><b>커리큘럼</b><span>수준별 강의</span></li></ul>
      <span class="go"><i data-ic="Arrow Back" class="i16"></i><b>메디바이블 시작하기</b></span></a>
     <button class="door cl" id="clinicOpen" type="button"><span class="s1"></span><span class="s2"></span><span class="s3"></span><svg class="sign" data-sign></svg>
      <span class="tx"><span class="h2">협력의원</span><p>협력의원 소속이라면<br>의원별 전용 페이지로 이동합니다.</p></span>
@@ -795,11 +795,9 @@ section.s.air{padding-top:96px}
 <header class="gh" id="gh">
  <div class="wrap r1"><a class="logo" href="#/" aria-label="메디바이블 첫 화면"><span data-wm></span></a>
  <nav aria-label="주 메뉴">
-  <div class="nv"><a href="#/seminars">세미나 예약</a></div>
+  <div class="nv"><button type="button" aria-expanded="false" aria-controls="sD">세미나 <i data-ic="Chevron Right"></i></button><div class="drop" id="sD" hidden><a href="#/seminars"><b class="b">세미나 예약</b><span class="sm">다가오는 세미나 일정과 예약</span></a><a href="#/videos"><b class="b">다시보기</b><span class="sm">지난 세미나와 시술 영상</span></a><a href="#/courses"><b class="b">커리큘럼</b><span class="sm">수준별 강의</span></a></div></div>
   <div class="nv"><button type="button" aria-expanded="false" aria-controls="kD">의료 지식 <i data-ic="Chevron Right"></i></button>
    <div class="drop" id="kD" hidden><a href="#/docs/guide"><b class="b">시술 가이드</b><span class="sm">시술 방법과 원리</span></a><a href="#/docs/product"><b class="b">기기/약제</b><span class="sm">의료기기, 제조사, 주성분</span></a><a href="#/docs/concept"><b class="b">개념 문서</b><span class="sm">증상과 질환</span></a><a href="#/papers"><b class="b">논문</b><span class="sm">문서의 근거 자료</span></a></div></div>
-  <div class="nv"><a href="#/videos">영상</a></div>
-  <div class="nv"><a href="#/courses">커리큘럼</a></div>
   <div class="nv"><button type="button" aria-expanded="false" aria-controls="cD">커뮤니티 <i data-ic="Chevron Right"></i></button>
    <div class="drop" id="cD" hidden><a href="#/community"><b class="b">의료인 커뮤니티</b><span class="sm">질문과 임상 경험</span></a><a href="#/gallery"><b class="b">갤러리</b><span class="sm">세미나 현장 사진</span></a></div></div>
  </nav>
@@ -810,14 +808,14 @@ section.s.air{padding-top:96px}
  <div class="nv acc" id="acc" data-in hidden><button type="button" aria-expanded="false" aria-controls="aD"><i data-ic="User" data-cls="i24 u"></i>박지윤 님 <i data-ic="Chevron Right"></i></button>
   <div class="drop" id="aD" hidden><a href="#/my">마이페이지</a><a href="#/credit">크레딧 추가</a><button type="button" data-lo>로그아웃</button></div></div>
  </div>
- <div class="mm" id="mm" hidden><p>배움</p><a href="#/seminars">세미나 예약</a><a href="#/videos">영상</a><a href="#/courses">커리큘럼</a><p>의료 지식</p><a href="#/docs/guide">시술 가이드</a><a href="#/docs/product">기기/약제</a><a href="#/docs/concept">개념 문서</a><a href="#/papers">논문</a><p>함께하기</p><a href="#/community">커뮤니티</a><a href="#/gallery">갤러리</a><p>내 계정</p><a href="#/credit">크레딧 추가</a><a href="#/my">마이페이지</a><a class="btn full" href="#/login" data-out>로그인</a><button class="btn full" type="button" data-lo data-in hidden>로그아웃</button></div>
+ <div class="mm" id="mm" hidden><p>세미나</p><a href="#/seminars">세미나 예약</a><a href="#/videos">다시보기</a><a href="#/courses">커리큘럼</a><p>의료 지식</p><a href="#/docs/guide">시술 가이드</a><a href="#/docs/product">기기/약제</a><a href="#/docs/concept">개념 문서</a><a href="#/papers">논문</a><p>함께하기</p><a href="#/community">커뮤니티</a><a href="#/gallery">갤러리</a><p>내 계정</p><a href="#/credit">크레딧 추가</a><a href="#/my">마이페이지</a><a class="btn full" href="#/login" data-out>로그인</a><button class="btn full" type="button" data-lo data-in hidden>로그아웃</button></div>
 </header>
 
 <!-- ============ 2. 통합 홈 ============ -->
 <main id="v-home" hidden>
  <button class="cue" id="cueH" type="button"><span>아래로 더 보기</span><i data-ic="Arrow Back" class="i16"></i></button>
  <div class="hero"><div class="wrap">
-  <h1><em>세미나 예약</em>부터 <em>지식 검색</em>까지 한곳에서</h1><p>세미나, 문서, 영상, 커리큘럼을 한 번에 찾습니다.</p>
+  <h1><span style="display:inline-block"><em>세미나 예약</em>부터 <em>지식 검색</em>까지</span> <span style="display:inline-block">한곳에서 찾아봅니다</span></h1>
   <div class="duo"><article class="card next"><header><b class="b">다가오는 세미나</b><a class="sm" href="#/seminars">전체 일정</a></header><span class="dday">D-5 2026.12.29 (화)</span><h2 class="h3">연말특집: 부작용 케이스 컨퍼런스(CCC) 총정리</h2><p class="sub">올해 다룬 6회차 부작용 케이스를 다시 살펴보고 임상에서의 대응 포인트를 정리합니다.</p><p class="sm">김지호 원장</p><div class="bdgs"><span class="bdg on">현장 참관</span><span class="bdg ol">온라인 참관</span></div><a class="btn main full" href="#/seminar/1229">예약하기</a><a class="then" href="#/seminar/0116"><span class="sm">2027.01.16 (토)</span><b>이마 필러 디자인 라인 핸즈온</b></a></article>
   <div class="card find">
    <div class="sr" data-search id="heroS"></div>
@@ -836,7 +834,7 @@ section.s.air{padding-top:96px}
 </main>
 
 <!-- ============ 4. 상세 · 목록 화면 (내용은 스크립트의 PG) ============ -->
-<main id="v-page" hidden></main>
+<div class="stb" id="smN" hidden><nav class="wrap" aria-label="하위 메뉴"></nav></div><main id="v-page" hidden></main>
 
 <footer class="f"><div class="wrap"><ul><li><a href="#/about">메디바이블 소개</a></li><li><a href="#/">협력의원</a></li><li><a href="mailto:admin@medibible.co.kr">문의하기</a></li><li><a href="#/policy/terms">이용약관</a></li><li><a href="#/policy/refund-policy">환불정책</a></li><li><a href="#/policy/privacy">개인정보처리방침</a></li><li><a href="#/policy/copyright">저작권 안내</a></li></ul><p>메디바이블 주식회사 · 대표 박태준, 김지호 · 사업자등록번호 822-86-03702<br>서울특별시 강남구 역삼로 215, 2층<br>© 2026 메디바이블</p></div></footer>
 </div>
@@ -908,7 +906,7 @@ const more=(t,e,slug,s='기기/약제',tp=[])=>({k:'doc',t:e?`${t} (${e})`:t,s,u
 const MORE=[more('스마트엠셀4, 미라셀','','smart-m-cell4'),more('스마트 필','','smart-fill'),more('스마셀, 아트셀','','artxel'),more('맥쿰','Mccoom','mccoom'),more('포토나','Fotona','fotona'),
  ...[['자갈턱 보톡스','Mentalis'],['눈가 보톡스',"Crow's Feet Botulinum Toxin"],['레이저토닝 프로토콜','Laser Toning Protocol',['색소·레이저']],['리프팅 가이드','Lifting Device Guide',['리프팅']],['문신 제거 가이드','Tattoo Removal Guide',['색소·레이저']],['스킨부스터 가이드','Skin Booster Guide'],['여드름 흉터 유형별 치료 전략','Acne Scar Treatment by Scar Type',['흉터·모공']],['시술 후 흉터 예방 관리','Post-procedure Scar Prevention',['흉터·모공','부작용 대응']]].map(([t,e,tp],i)=>more(t,e,'g'+(i+1),'시술 가이드',tp))];
 const ALL=[...SEM,...EX,...CONCEPT,...DEV,...VID,...CUR,...MORE];
-const KN={doc:'의료 지식',video:'영상',sem:'세미나',cur:'커리큘럼'};
+const KN={doc:'의료 지식',video:'다시보기',sem:'세미나',cur:'커리큘럼'};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hl=(t,q)=>{if(!q)return esc(t);const i=t.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
 const find=q=>{q=q.trim().toLowerCase();return q?ALL.filter(x=>(x.t+' '+x.s+' '+x.tp.join(' ')).toLowerCase().includes(q)):[]};
@@ -1397,11 +1395,11 @@ const kind=t=>/CCC/.test(t)?'CP 컨퍼런스':/핸즈온/.test(t)?'핸즈온':'�
 const bads=(box,s)=>{const b=box.firstElementChild;box.replaceChildren(...s.b.map(([k,n])=>{const e=cp(b);e.style.background=`var(--color-badge-${BG[k]})`;e.firstChild.data=n;const c=k==='on'&&SX[idOf(s)][0];c?e.children[0].textContent=c:e.children[0].remove();return e}))};
 BD.SeminarUpcoming=ex('SeminarUpcoming',()=>({k:'전체',tab:'next',m:0}));
 FIX.SeminarUpcoming=(r,p,c)=>{
- const st=c.state,[top,left,side]=r.children,nx=st.tab==='next',all=nx?SEM:pastL,l=all.filter(x=>st.k==='전체'||kind(x.t)===st.k);
+ const st=c.state,[top,left,side]=r.children,nx=true,all=SEM,l=all.filter(x=>st.k==='전체'||kind(x.t)===st.k);
  $('p',top).textContent=`다가오는 세미나 ${SEM.length}개가 있습니다. 정원이 남은 세미나는 지금 예약할 수 있습니다.`;
  const [g1,g2]=$$('div',top).filter(d=>d.firstElementChild?.localName==='button');
  ['전체','강의','핸즈온','CP 컨퍼런스'].forEach((k,i)=>{const b=g1.children[i];b.textContent=`${k} ${k==='전체'?all.length:all.filter(x=>kind(x.t)===k).length}`;pick(b,st.k===k);on(b,'click',()=>c.setState({k}))});
- [['next','예정',SEM],['past','지난 세미나',pastL]].forEach(([k,n,a],i)=>{const b=g2.children[i];b.textContent=`${n} ${a.length}`;pick(b,st.tab===k);on(b,'click',()=>c.setState({tab:k}))});
+ g2.parentNode.remove();
  const ul=$('ul',left),li=ul.firstElementChild;
  ul.replaceChildren(...l.map(x=>{
   const e=cp(li),[bar,cov,loc,ti,who,de,tag,bd,a]=e.children,id=nx?idOf(x):x.id,u=nx?x.u:'#/video/'+id;
@@ -1425,17 +1423,17 @@ FIX.SeminarUpcoming=(r,p,c)=>{
  g.innerHTML=h;g.prepend(...w);
 };
 
-/* 영상 ← 대지 ReplayList (다시보기 목록) */
-const VL=[...VID,...EX.filter(x=>x.k==='video')],CATS={필러:'필러',리프팅:'실리프팅','색소·레이저':'레이저','부작용 대응':'부작용/CP응대'},vcat=x=>[...x.tp.map(t=>CATS[t]).filter(Boolean),...(/세미나|컨퍼런스/.test(x.t)?['세미나']:[]),...(/레이저/.test(x.t)?['레이저']:[])],vday=x=>{const m=x.s.split('.').map(Number);return m.length===3?`${x.s} (${WD[new Date(m[0],m[1]-1,m[2]).getDay()]})`:x.s};
-BD.ReplayList=ex('ReplayList',()=>({k:'전체',q:'',d:'',m:0}));
+/* 다시보기 ← 대지 ReplayList. 지난 세미나도 여기에 모은다 */ const lhead=(t,s)=>{const e=document.createElement('div');e.className='lh';e.innerHTML=`<h1>${t}</h1><p>${s}</p>`;return e};
+const VL=[...pastL.map(x=>({k:'video',t:x.t,s:x.s.slice(0,10),u:'#/video/'+x.id,i:AL.find(y=>y.v===x.id)?.p[0],tp:/필러/.test(x.t)?['필러']:[],past:true})),...VID,...EX.filter(x=>x.k==='video')],CATS={필러:'필러',리프팅:'실리프팅','색소·레이저':'레이저','부작용 대응':'부작용/CP응대'},vcat=x=>[...x.tp.map(t=>CATS[t]).filter(Boolean),...(x.past||/세미나|컨퍼런스/.test(x.t)?['세미나']:[]),...(/레이저/.test(x.t)?['레이저']:[])],vday=x=>{const m=x.s.split('.').map(Number);return m.length===3?`${x.s} (${WD[new Date(m[0],m[1]-1,m[2]).getDay()]})`:x.s};
+BD.ReplayList=ex('ReplayList',()=>({k:'전체',q:'',d:'',m:1}));
 FIX.ReplayList=(r,p,c)=>{
  const st=c.state,[sr,ct,ul,nv]=r.children,q=$('input',sr);q.setAttribute('value',st.q);on(q,'input',e=>c.setState({q:e.target.value}));on($('button',sr),'click',()=>0);
  $$('button',ct).forEach(b=>{const k=b.textContent.trim(),o=k===st.k;b.style.color=o?'var(--color-text-brand)':'var(--color-text-secondary)';b.setAttribute('aria-pressed',o);on(b,'click',()=>c.setState({k}))});
  const l=VL.filter(x=>(st.k==='전체'||vcat(x).includes(st.k))&&x.t.toLowerCase().includes(st.q.trim().toLowerCase())&&x.s.startsWith(st.d.trim())),li=ul.children[0],cal=ul.children[2];
  const cards=l.map(x=>{const e=cp(li),[th,da,h,de,tg,a]=e.children,im=$('img',th);if(x.i)im.src=x.i;else im.nextElementSibling.style.background='var(--color-bg-brand-soft)'
-  da.textContent=vday(x);h.textContent=x.t;h.title=x.t;h.style.overflow='hidden';h.style.textOverflow='ellipsis';de.textContent=x.i?`${x.s.replace(/(\d+)\.(\d+)\.(\d+)/,(_,y,m,d)=>`${y}년 ${+m}월 ${+d}일`)} 메디바이블 세미나 현장에서 촬영한 영상입니다.`:'시술 과정을 단계별로 정리한 영상입니다.';
+  da.textContent=vday(x);h.textContent=x.t;h.title=x.t;h.style.overflow='hidden';h.style.textOverflow='ellipsis';de.textContent=x.past?'영상과 자료를 정리한 뒤 공개합니다.':x.i?`${x.s.replace(/(\d+)\.(\d+)\.(\d+)/,(_,y,m,d)=>`${y}년 ${+m}월 ${+d}일`)} 메디바이블 세미나 현장에서 촬영한 영상입니다.`:'시술 과정을 단계별로 정리한 영상입니다.';
   tg.innerHTML=[...new Set(vcat(x))].map(t=>`<span>#${t}</span>`).join('');go(a,x.u);return e});
- cal.className='calc';ul.replaceChildren(...cards.slice(0,2),cal,...cards.slice(2),...(l.length?[]:[none('조건에 맞는 영상이 없습니다.')]));page1(nv);
+ cal.className='calc';ul.replaceChildren(...cards.slice(0,2),cal,...cards.slice(2),...(l.length?[]:[none('조건에 맞는 영상이 없습니다.')]));page1(nv);r.prepend(lhead('다시보기','지난 세미나와 시술 영상을 다시 볼 수 있습니다.'));
  const di=$('input',cal),RM=[[2026,11],[2026,12]],[y,m]=RM[st.m],sec=$('section',cal),[b1,b2]=$$('button',sec),g=$$('div',sec).filter(d=>/repeat\(7/.test(d.getAttribute('style')))[1];
  di.setAttribute('value',st.d);on(di,'input',e=>c.setState({d:e.target.value}));$('span',sec).textContent=`${m}월 ${y}`;
  [[b1,-1],[b2,1]].forEach(([b,d])=>{const o=RM[st.m+d];b.style.opacity=o?1:.3;on(b,'click',()=>o&&c.setState({m:st.m+d}))});
@@ -1450,7 +1448,7 @@ BLOB['667114']=VID[0].i;
 for(const n of ['Replay','WikiReplay']){
  BD[n]=class extends BD[n]{constructor(p){super(p);this.state={...this.state,saved:!!p?.own}}renderVals(){const v=super.renderVals(),{id,own}=this.props;v.items=[...(CMT['v'+id]||[]).map(text=>({initial:'박',name:'박지윤',when:'방금 전',text,indent:'0px',avBg:'var(--color-bg-brand-soft)',avInk:'var(--color-text-brand)'})),...(own?v.items:[])];return v}};
  FIX[n]=(r,{x,id,own,past},c)=>{
-  const bk=$('a',r);go(bk,past?'#/seminars':'#/videos');if(past)put(bk,'세미나 예약');
+  const bk=$('a',r);go(bk,'#/videos');put(bk,'다시보기');
   const pl=$('[aria-label="영상 재생"]',r),box=pl.parentNode,h=$('h1',r),meta=h.previousElementSibling,ct=$('#comments',r),n=c.renderVals().items.length;
   on(pl,'click',()=>toast('목업에서는 영상이 재생되지 않습니다.'));$('h2 span',ct).textContent=n;
   if(!own){
@@ -1478,7 +1476,7 @@ FIX.Curriculum=(r,p,c)=>{
  const fill=(e,x)=>{const id=idOf(x),d=CD[id],[cv,bx]=e.children;cv.setAttribute('aria-label',x.t+' · '+d.who);const s=[...cv.children].filter(n=>n.textContent.trim());s[0].innerHTML=CV[id].join('<br>');s[1].textContent=d.who;
   const [hd,de,tg,pr,a]=bx.children;hd.children[0].textContent=`${d.cat} · ${d.lv}`;hd.children[1].textContent=`강의 ${cnt(d)}개`;de.textContent=d.lead;tg.innerHTML=[d.cat,...x.tp.filter(t=>t!==d.cat&&t!=='리프팅')].map(t=>`<span>#${t}</span>`).join('');
   $('b',pr).textContent=d.now.replace('원',' 원');$('s',pr).textContent=d.was.replace('원',' 원');go(a,x.u);return e};
- fill(ft,CUR[0]);const l=CUR.filter(ok);ul.replaceChildren(...l.map(x=>fill(cp(li),x)),...(l.length?[]:[none('조건에 맞는 강의가 없습니다.')]));page1(nv);
+ fill(ft,CUR[0]);const l=CUR.filter(ok);ul.replaceChildren(...l.map(x=>fill(cp(li),x)),...(l.length?[]:[none('조건에 맞는 강의가 없습니다.')]));page1(nv);r.prepend(lhead('커리큘럼','수준에 맞는 강의를 골라 순서대로 배웁니다.'));
 };
 BD.CurriculumDetail=class extends BD.CurriculumDetail{renderVals(){const a=CART.includes(this.props.id);return {...super.renderVals(),open:true,added:a,notAdded:!a,add:()=>{CART.push(this.props.id);this.setState({})}}}};
 FIX.CurriculumDetail=(r,{id,x},c)=>{
@@ -1505,7 +1503,7 @@ FIX.CheckoutDone=(r)=>{const ids=BUY.length?BUY:['2'],w=$('img',r).parentNode;w.
 POSTS.push(...new BD.Community().renderVals().posts.map((p,i)=>({...p,id:String(i+1)})));
 const HOT=['1','2','3','5','6'],hot=r=>{$$('aside ol a',r).forEach((a,i)=>go(a,'#/community/'+HOT[i]));go(has(r,'이용 규칙 전체 보기','a'),'#/policy/terms')};
 BD.Community=class extends BD.Community{renderVals(){const v=super.renderVals(),q=(this.state.q||'').trim();if(q)v.posts=v.posts.filter(p=>(p.title+p.excerpt+p.seminar).includes(q));v.hasPosts=!!v.posts.length;return v}};
-FIX.Community=(r,p,c)=>{const v=c.renderVals();$$('a[href="#/community/1"]',r).forEach((a,i)=>go(a,'#/community/'+v.posts[i].id));go(has(r,'글쓰기','a'),'#/community/new');const q=$('input',r);q.setAttribute('value',c.state.q||'');on(q,'input',e=>c.setState({q:e.target.value}));if(!v.hasPosts)$('section',r).append(none('조건에 맞는 글이 없습니다.'));page1($('nav',r));hot(r);has(r,'커뮤니티 이용 규칙 안내','a').classList.add('ntc');on(has(r,'커뮤니티 이용 규칙 안내','a'),'click',()=>location.hash='#/policy/terms')};
+FIX.Community=(r,p,c)=>{headT(r,'의료인 커뮤니티','진료하면서 생긴 질문과 임상 경험을 나눕니다.');const v=c.renderVals();$$('a[href="#/community/1"]',r).forEach((a,i)=>go(a,'#/community/'+v.posts[i].id));go(has(r,'글쓰기','a'),'#/community/new');const q=$('input',r);q.setAttribute('value',c.state.q||'');on(q,'input',e=>c.setState({q:e.target.value}));if(!v.hasPosts)$('section',r).append(none('조건에 맞는 글이 없습니다.'));page1($('nav',r));hot(r);has(r,'커뮤니티 이용 규칙 안내','a').classList.add('ntc');on(has(r,'커뮤니티 이용 규칙 안내','a'),'click',()=>location.hash='#/policy/terms')};
 FIX.CommunityDetail=(r,{p},c)=>{
  hot(r);const own=p.id==='1',ar=$('article',r),ct=$('[aria-label="댓글"]',r),ul=$('ul',ct),mine=CMT['c'+p.id]||[],i=POSTS.indexOf(p),n=p.comments+mine.length;
  if(!own){
@@ -1530,7 +1528,7 @@ FIX.CommunityWrite=(r,p,c)=>{
   const id=String(POSTS.length+1);POSTS.unshift({id,cat,title:t,excerpt:b,seminar:s?'울쎄라 (Ulthera) 하안면 리프팅 라이브 데모':'',hasSeminar:s,author:'피부과 원장 · 박*윤',when:'방금 전',comments:0,views:0,viewsLabel:'0',status:'',answered:false,waiting:false});location.replace('#/community/'+id)});
 };
 
-FIX.Papers=r=>{go(byT(r,'홈','a'),'#/home');page1($('nav[aria-label="페이지"]',r))};
+const headT=(r,t,s)=>{const h=$('h1',r);h.textContent=t;h.insertAdjacentHTML('afterend',`<p style="margin:0;color:var(--color-text-secondary)">${s}</p>`)};FIX.Papers=r=>{$('nav[aria-label="경로"]',r).remove();headT(r,'논문','문서의 근거가 되는 논문을 분야별로 모았습니다.');page1($('nav[aria-label="페이지"]',r))};
 
 /* 로그인, 회원 가입 ← 대지 AuthLogin, LoginMobile, AuthSignupType(M) */
 const enter=()=>{setIn(true);location.hash===ret?route():location.replace(ret)};
@@ -1583,15 +1581,15 @@ FIX.MPPostEdit=FIX.MPPostEditM=r=>{put($('h1',r),'글 수정');go($('a',r),'#/my
 
 /* 통합 검색, 문서 목록 ← 대지 WikiSearch */
 BD.WikiSearch=class extends BD.WikiSearch{constructor(p){super(p);this.state={tab:'all',k:p?.k||'all'}}};
-const KT={doc:'의료 콘텐츠',video:'영상',sem:'세미나',cur:'커리큘럼'},DT={guide:'시술 가이드',product:'기기/약제',concept:'개념 문서'};
+const KT={doc:'의료 콘텐츠',video:'다시보기',sem:'세미나',cur:'커리큘럼'},DT={guide:'시술 가이드',product:'기기/약제',concept:'개념 문서'};
 FIX.WikiSearch=(r,{q,k:dk},c)=>{
  const [hd,bd]=r.children,box=bd.firstElementChild,k=c.state.k,ks=['doc','sem','video','cur'],res=dk?ALL.filter(x=>x.k==='doc'):find(q),of=y=>dk?res.filter(x=>x.s===DT[y]):res.filter(x=>x.k===y);
- $('h1',hd).textContent=dk?DT[k]:`‘${q}’ 검색 결과`;$('p',hd).textContent=dk?{guide:'시술 방법과 원리를 정리한 문서입니다.',product:'의료기기, 제조사, 주성분 문서입니다.',concept:'증상과 질환을 정리한 문서입니다.'}[k]:res.length?`총 ${res.length}건을 찾았습니다.`:'일치하는 콘텐츠가 없습니다. 다른 검색어를 입력해 주십시오.';
+ $('h1',hd).textContent=dk?DT[k]:`‘${q}’ 검색 결과`;$('p',hd).textContent=dk?{guide:'시술 방법과 원리를 정리한 문서입니다.',product:'의료기기, 제조사, 주성분 문서입니다.',concept:'증상과 질환을 정리한 문서입니다.'}[k]+` 모두 ${of(k).length}건입니다.`:res.length?`총 ${res.length}건을 찾았습니다.`:'일치하는 콘텐츠가 없습니다. 다른 검색어를 입력해 주십시오.';
  const tl=$('[role=tablist]',hd),[t1,t2]=tl.children,tabs=dk?[...Object.entries(DT),['papers','논문']]:[['all','전체'],...ks.map(x=>[x,KT[x]])];
- tl.replaceChildren(...tabs.map(([y,n])=>{const s=y===k,b=cp(s?t1:t2),m=y==='papers'?128:y==='all'?res.length:of(y).length;b.setAttribute('aria-selected',s);b.firstChild.data=n+' ';$('span',b).textContent=m;on(b,'click',()=>dk?location.hash=y==='papers'?'#/papers':'#/docs/'+y:c.setState({k:y}));return b}));
+ tl.replaceChildren(...tabs.map(([y,n])=>{const s=y===k,b=cp(s?t1:t2),m=y==='papers'?128:y==='all'?res.length:of(y).length;b.setAttribute('aria-selected',s);b.firstChild.data=n+' ';$('span',b).textContent=m;on(b,'click',()=>dk?location.hash=y==='papers'?'#/papers':'#/docs/'+y:c.setState({k:y}));return b}));if(dk)tl.remove();
  const [sd,sv]=box.children,ld=$('li',sd),lv=$('li',sv),mark=t=>hl(t,q||'');
  const cd=x=>{const v=x.k==='video',e=cp(v?lv:ld),[th,tx]=e.children,[a,b,...o]=tx.children;go(th,x.u);th.setAttribute('aria-label',x.t);go(b,x.u);b.innerHTML=mark(x.t);
-  if(v){a.textContent='영상 · '+(vcat(x)[0]||'시술');th.lastElementChild.remove();if(x.i)pic(th.firstElementChild,x.i);o[0].textContent=vday(x)}
+  if(v){a.textContent='다시보기 · '+(vcat(x)[0]||'시술');th.lastElementChild.remove();if(x.i)pic(th.firstElementChild,x.i);o[0].textContent=vday(x)}
   else{a.textContent=x.k==='doc'?'의료 콘텐츠 · '+x.s:KT[x.k];if(x.i)pic(th,x.i),th.firstChild.style.objectFit='contain';else th.innerHTML=ic(x.k==='doc'?'Book Open':x.k==='sem'?'Calendar':'Programs','i24');
    const d=x.k==='doc'?D[x.u.split('/')[2]]?.o:x.k==='sem'?SX[idOf(x)][1]:CD[idOf(x)].lead;d&&d[0]!=='['?o[0].innerHTML=mark(d):o[0].remove();o[1].textContent=x.k==='doc'?(D[x.u.split('/')[2]]?.m?'최근 수정 '+D[x.u.split('/')[2]].m:''):x.s}
   return e};
@@ -1604,14 +1602,14 @@ FIX.WikiSearch=(r,{q,k:dk},c)=>{
 const mv=n=>MOB.matches?n+'M':n,MY={posts:['MyPosts','MPPostsM','내가 쓴 글'],edit:['MPPostEdit','MPPostEditM','글 수정'],security:['MPSecurity','MPSecurityM','로그인 수단·보안'],verify:['MPVerifyAfter','MPVerifyAfterM','의료인 인증'],billing:['MPBillingAfter','MPBillingAfterM','구독·결제'],notify:['MPNotify','MPNotifyM','알림 설정'],consent:['MPConsent','MPConsentM','동의 관리']};
 Object.assign(PG,{
  seminars:()=>({n:'#/seminars',t:'세미나 예약',b:'SeminarUpcoming'}),
- videos:()=>({n:'#/videos',t:'영상',b:'ReplayList'}),
- video(id){const past=pastL.find(x=>x.id===id),x=past||by('#/video/'+id);if(x)return {n:past?'#/seminars':'#/videos',t:x.t,b:x.i||past?'Replay':'WikiReplay',p:{x:past?{...x,i:AL.find(y=>y.v===id)?.p[0]}:x,id,past:!!past,own:id==='66984b5a'}}},
+ videos:()=>({n:'#/videos',t:'다시보기',b:'ReplayList'}),
+ video(id){const past=pastL.find(x=>x.id===id),x=past||by('#/video/'+id);if(x)return {n:'#/videos',t:x.t,b:x.i||past?'Replay':'WikiReplay',p:{x:past?{...x,i:AL.find(y=>y.v===id)?.p[0]}:x,id,past:!!past,own:id==='66984b5a'}}},
  courses:()=>({n:'#/courses',t:'커리큘럼',b:'Curriculum'}),
  course(id){const x=by('#/course/'+id);if(x&&CD[id])return {n:'#/courses',t:x.t,b:'CurriculumDetail',p:{x,id}}},
  cart:()=>({n:'#/courses',t:'장바구니',b:'Cart'}),
  checkout:id=>{const ids=id&&CD[id]?[id]:CART;return ids.length?need(()=>({n:'#/courses',t:'결제',b:'Checkout',p:{ids:[...ids]}})):PG.cart()},
  done:()=>need(()=>({n:'#/courses',t:'결제 완료',b:'CheckoutDone'})),
- community(id){if(id==='new')return need(()=>({n:'#/community',t:'글쓰기',b:'CommunityWrite'}));if(!id)return {n:'#/community',t:'커뮤니티',b:'Community'};const p=POSTS.find(x=>x.id===id);if(p)return {n:'#/community',t:p.title,b:'CommunityDetail',p:{p}}},
+ community(id){if(id==='new')return need(()=>({n:'#/community',t:'글쓰기',b:'CommunityWrite'}));if(!id)return {n:'#/community',t:'의료인 커뮤니티',b:'Community'};const p=POSTS.find(x=>x.id===id);if(p)return {n:'#/community',t:p.title,b:'CommunityDetail',p:{p}}},
  papers:()=>({n:'#/papers',t:'논문',b:'Papers'}),
  docs(k){if(DT[k])return {n:'#/docs/'+k,t:DT[k],b:'WikiSearch',p:{k}}},
  search(q){try{q=decodeURIComponent(q||'')}catch{}return {t:'검색 결과',b:'WikiSearch',p:{q}}},
@@ -1637,7 +1635,7 @@ function route(){
  $('#v-home').hidden=!home;$('#v-page').hidden=!pg;gh.classList.toggle('always',pg);
  if(s){let q=h.slice(9);try{q=decodeURIComponent(q)}catch{}$$('[data-search] input').forEach(i=>i.value=q)}else $$('[data-search] input').forEach(i=>i.value='');
  const r=pg?page():null;
- $$('.gh nav a').forEach(a=>a.getAttribute('href')===r?.n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const dp=$$('.gh nav .drop').find(d=>$$('a',d).some(a=>a.getAttribute('href')===h));$('#smN').hidden=!dp;$('#smN nav').innerHTML=dp?$$('a',dp).map(a=>`<a href="${a.getAttribute('href')}">${$('b',a).textContent}</a>`).join(''):'';$$('.gh nav a,#smN a').forEach(a=>a.getAttribute('href')===r?.n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $$('.gh nav .nv>button').forEach(b=>b.toggleAttribute('data-on',!!$('#'+b.getAttribute('aria-controls')+' [aria-current]')));
  document.title=(s?'검색 결과':r?r.t:home?'통합 홈':'온보딩')+' · 메디바이블 목업';
  document.documentElement.classList.toggle('onb',onb);
