@@ -1010,6 +1010,13 @@ section.s.air{padding-top:96px}
 
 .pa.pa li h4{font-weight:500}
 
+/* hero search: calm at rest, blue only while typing */
+#heroS#heroS form{border-color:var(--color-border-default);transition:border-color .2s}
+#heroS#heroS form:hover{border-color:color-mix(in srgb,var(--color-text-primary) 28%,var(--color-bg-default))}
+#heroS#heroS form:focus-within{border-color:var(--color-border-focus)}
+#heroS#heroS form>button:not(.clr){background:color-mix(in srgb,var(--color-bg-brand) 9%,var(--color-bg-default));color:var(--color-text-brand);transition:background .2s,color .2s}
+#heroS#heroS form>button:not(.clr):hover,#heroS#heroS form:focus-within>button:not(.clr){background:var(--color-bg-brand);color:var(--color-text-on-brand)}
+
 </style>
 </head>
 <body>
